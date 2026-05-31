@@ -9,7 +9,7 @@ namespace MultiChart.UI
     {
         [SerializeField] private GridManager gridManager;
         [SerializeField] private List<GameModeBase> gameModes = new List<GameModeBase>();
-        [SerializeField] private int defaultModeIndex;
+        [SerializeField] [Min(0)] private int defaultModeIndex;
 
         private GameModeBase activeMode;
 
@@ -23,6 +23,7 @@ namespace MultiChart.UI
                 }
             }
 
+            defaultModeIndex = Mathf.Clamp(defaultModeIndex, 0, Mathf.Max(0, gameModes.Count - 1));
             ActivateMode(defaultModeIndex);
         }
 
